@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: ai-hunger-games
+    env: python
+    buildCommand: |
+      # Build Frontend
+      cd frontend && npm install && npm run build
+      cd ..
+      # Install Backend
+      pip install -r requirements.txt
+    startCommand: python -m uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
+      - key: GROQ_API_KEY
+        sync: false
